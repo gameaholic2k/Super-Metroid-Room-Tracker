@@ -38,7 +38,9 @@ def on_click_ok_button(popup_window: tk.Toplevel, run_category_check_vars: dict[
     if True in [var.get() for var in run_category_check_vars.values()]:
         checked_items = [key for key, value in run_category_check_vars.items() if value.get() == True]
         checked_categories = ','.join(checked_items)
+        first_category = checked_items[0]
         config['roomtime_config']['enabled_categories'] = checked_categories
+        config['roomtime_config']['default_run_category'] = first_category
         with open(config_file, 'w') as file_handler:
             config.write(file_handler)
         popup_window.destroy()

@@ -57,9 +57,6 @@ class FileManager:
         self.index_directory.mkdir(parents=True, exist_ok=True)
         self.log_directory.mkdir(parents=True, exist_ok=True)
 
-        if not self.roomtime_config['default_run_category']:
-            self.set_default_run_category()
-
         # Split old roomtime file
         old_roomtime_file = Path(os.path.join(self.script_dir, 'list_of_roomtimes.jsonl'))
         if old_roomtime_file.exists():
@@ -156,17 +153,6 @@ class FileManager:
         """
         json_files = glob.glob(f'{self.run_category_directory}/*.json')
         return json_files
-
-    def set_default_run_category(self):
-        default_category_config = self.roomtime_config[self._DEFAULT_CATEGORY_KEY]
-        if not default_category_config:
-            first_category = self.get_run_categories()[0]
-            self.roomtime_config[self._DEFAULT_CATEGORY_KEY] = first_category
-            with open(self.config_file, 'w') as file_handler:
-                self.config.write(file_handler)
-            return first_category
-        else:
-            return default_category_config
 
     def get_run_categories(self):
         run_categories = []
